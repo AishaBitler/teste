@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progressões - Meu Portfólio Escoteiro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: #000000; 
+            background: #f5f5f5; 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: opacity 0.3s ease; }
+        a:hover { opacity: 0.8; }
+
+        /* --- NAVEGAÇÃO RESPONSIVA --- */
+        header { 
+            background: #103d1f; 
+            padding: 10px 70px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            position: sticky; 
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        /* Menu Desktop */
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 20px; 
+            font-size: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+        }
+        
+        nav ul li a { color: #ffffff; white-space: nowrap; }
+
+        /* Menu Hambúrguer */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+
+        /* Animação para transformar em X */
+        .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* --- TÍTULO PRINCIPAL --- */
+        .main-title {
+            text-align: center;
+            font-size: 2.2rem;
+            padding: 60px 0 30px 0;
+            font-weight: 700;
+            color: #103d1f;
+            background: white;
+            position: relative;
+        }
+
+        .main-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 10px;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: #103d1f;
+            border-radius: 10px;
+        }
+
+        /* --- SEÇÕES DE PROGRESSÃO --- */
+        .section { padding: 60px 10%; }
+        .white { background-color: #ffffff; }
+        .gray { background-color: #103d1f; }
+
+        .branch-title {
+            text-align: left;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #103d1f;
+            border-left: 5px solid #103d1f;
+            padding-left: 15px;
+        }
+
+        .branch-title1 {
+            text-align: left;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            border-left: 5px solid #ffffff;
+            padding-left: 15px;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .badge-item {
+            width: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .badge-item:hover { transform: translateY(-5px); }
+
+        .badge-name {
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #103d1f;
+        }
+
+        .badge-name1 {
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #ffffff;
+        }
+
+        .badge-box {
+            width: 140px;
+            height: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 10px;
+            background: white;
+        }
+
+        .badge-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* --- BARRA DE PROGRESSO --- */
+        .progress-bar {
+            width: 100px;
+            height: 8px;
+            background: #cacaca;
+            margin-top: 20px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filled::after {
+            content: '';
+            position: absolute;
+            left: 0; width: 100%; height: 100%;
+            background: #103d1f;
+        }
+
+        .half::after {
+            content: '';
+            position: absolute;
+            left: 0; width: 50%; height: 100%;
+            background: #103d1f;
+        }
+
+        .date {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        /* --- RODAPÉ --- */
+        footer { 
+            background: #103d1f; 
+            padding: 30px 10px 10px 10px; 
+            color: white;
+        }
+        
+        .footer-content { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px;
+        }
+        
+        .socials { display: flex; flex-direction: column; gap: 10px; }
+
+        .social-item { 
+            display: flex; 
+            align-items: center; 
+            justify-content: flex-end; 
+            font-size: 0.85rem;
+            color: white;
+        }
+
+        .social-item img { 
+            width: 20px; height: 20px; margin-right: 10px; 
+            filter: brightness(0) invert(1); 
+        }
+
+        .credits { 
+            text-align: center; 
+            font-size: 0.7rem; 
+            color: rgba(255,255,255,0.5); 
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* --- RESPONSIVIDADE (MOBILE) --- */
+        @media (max-width: 992px) {
+            header { padding: 10px 20px; }
+            
+            .menu-toggle { display: flex; }
+
+            nav ul {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                flex-direction: column;
+                background: #0a2915;
+                width: 70%;
+                height: 100vh;
+                padding: 80px 40px;
+                transition: 0.4s;
+                gap: 25px;
+                font-size: 14px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            }
+
+            nav ul.active { right: 0; }
+
+            .section { padding: 40px 5%; }
+            .main-title { font-size: 1.8rem; padding: 40px 20px; }
+            .branch-title { font-size: 1.5rem; }
+
+            .footer-content { flex-direction: column; text-align: center; gap: 20px; }
+            .social-item { justify-content: center; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+            <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logo.png" width="60px" alt="Logo">
+                </a>
+            </div>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul id="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="promessa.html">Promessa</a></li>
+                <li><a href="progressao.html">Progressão</a></li>
+                <li><a href="especialidades.html">Especialidades</a></li>
+                <li><a href="insigniaEspecial.html">Insignia Especial</a></li>
+                <li><a href="modalidade.html">Insignia da Modalidade</a></li>
+                <li><a href="cordoes.html">Cordões</a></li>
+                <li><a href="insigniaFinal.html">Insignia Final</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="main-title">Progressões</h1>
+
+        <section class="section white">
+            <h2 class="branch-title">Ramo Lobinho</h2>
+            <div class="badge-container">
+                <div class="badge-item">
+                    <p class="badge-name">Pata Tenra</p>
+                    <div class="badge-box"><img src="img/ProgressãoL/pataTenra.png" class="badge-img" alt="Pata Tenra"></div>
+                    <div class="progress-bar filled"></div>
+                    <p class="date">Maio de 2018</p>
+                </div>
+                <div class="badge-item">
+                    <p class="badge-name">Saltador</p>
+                    <div class="badge-box"><img src="img/ProgressãoL/Saltador.png" class="badge-img" alt="Saltador"></div>
+                    <div class="progress-bar filled"></div>
+                    <p class="date">Novembro de 2018</p>
+                </div>
+                <div class="badge-item">
+                    <p class="badge-name">Rastreador</p>
+                    <div class="badge-box"><img src="img/ProgressãoL/rastreador.png" class="badge-img" alt="Rastreador"></div>
+                    <div class="progress-bar filled"></div>
+                    <p class="date">Maio de 2019</p>
+                </div>
+                <div class="badge-item">
+                    <p class="badge-name">Caçador</p>
+                    <div class="badge-box"><img src="img/ProgressãoL/cacador.png" class="badge-img" alt="Caçador"></div>
+                    <div class="progress-bar filled"></div>
+                    <p class="date">Junho de 2019</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section gray">
+            <h2 class="branch-title1">Ramo Escoteiro</h2>
+            <div class="badge-container">
+                <div class="badge-item">
+                    <p class="badge-name1">Pista</p>
+                    <div class="badge-box"><img src="img/ProgressaoE/pista.jfif" class="badge-img" alt="Pista"></div>
+                    <div class="progress-bar filled">
+                         <div style="background: #ffffff; width: 100%; height: 100%;"></div>
+                    </div>
+                    <p class="date">Maio de 2020</p>
+                </div>
+                <div class="badge-item">
+                    <p class="badge-name1">Trilha</p>
+                    <div class="badge-box"><img src="img/ProgressaoE/trilha.jfif" class="badge-img" alt="Trilha"></div>
+                    <div class="progress-bar filled">
+                         <div style="background: #ffffff; width: 100%; height: 100%;"></div>
+                    </div>
+                    <p class="date">Agosto de 2022</p>
+                </div>
+                <div class="badge-item">
+                    <p class="badge-name1">Rumo</p>
+                    <div class="badge-box"><img src="img/ProgressaoE/rumo.png" class="badge-img" alt="Rumo"></div>
+                    <div class="progress-bar filled">
+                         <div style="background: #ffffff; width: 100%; height: 100%;"></div>
+                    </div>
+                    <p class="date">Novembro de 2023</p>
+                </div>
+                <div class="badge-item">
+                    <p class="badge-name1">Travessia</p>
+                    <div class="badge-box"><img src="img/ProgressaoE/travessia.jfif" class="badge-img" alt="Travessia"></div>
+                    <div class="progress-bar filled">
+                         <div style="background: #ffffff; width: 100%; height: 100%;"></div>
+                    </div>
+                    <p class="date">Novembro de 2023</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section white">
+            <h2 class="branch-title">Ramo Sênior</h2>
+            <div class="badge-container">
+                <div class="badge-item">
+                    <p class="badge-name">Escalada</p>
+                    <div class="badge-box"><img src="img/progressao/Psenior2.png" class="badge-img" alt="Escalada"></div>
+                    <div class="progress-bar filled"></div>
+                    <p class="date">Abril de 2024</p>
+                </div>
+                <div class="badge-item">
+                    <p class="badge-name">Conquista</p>
+                    <div class="badge-box"><img src="img/progressao/Psenior1.png" class="badge-img" alt="Conquista"></div>
+                    <div class="progress-bar half">
+                        <div style="background: #103d1f; width: 60%; height: 100%;"></div>
+                    </div>
+                    <p class="date">Agosto de 2024</p>
+                </div>
+                <div class="badge-item">
+                    <p class="badge-name">Azimute</p>
+                    <div class="badge-box"><img src="img/progressao/Psenior3.png" class="badge-img" alt="Azimute"></div>
+                    <div class="progress-bar empty"></div>
+                    <p class="date">&nbsp;</p> 
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="img/logo.png" width="60px" alt="Logo">
+            </div>
+            <div class="socials">
+                <a href="https://instagram.com/aisha.bitler" target="_blank" class="social-item">
+                    <img src="img/instagram.png" alt="Instagram">
+                    <span>@aisha.bitler</span>
+                </a>
+                <a href="https://github.com/AishaBitler" target="_blank" class="social-item">
+                    <img src="img/github.png" alt="GitHub">
+                    <span>AishaBitlerㅤ</span>
+                </a>
+            </div>
+        </div>
+        <p class="credits">Feito por <a href="https://github.com/AishaBitler">Aisha Bitler</a> — 2026</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        menuToggle.addEventListener('click', () => {
+            // Alterna a classe active no menu e no botão simultaneamente
+            menuToggle.classList.toggle('active');
+            navList.classList.toggle('active');
+        });
+
+        // Fecha o menu ao clicar em um link (melhor experiência no mobile)
+        document.querySelectorAll('#nav-list li a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navList.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

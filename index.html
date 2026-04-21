@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio Escoteiro</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: #000000; 
+            background: #fff; 
+            line-height: 1.6; 
+            overflow-x: hidden; 
+        }
+
+        a { text-decoration: none; color: inherit; transition: opacity 0.3s ease; }
+        a:hover { opacity: 0.8; }
+
+        /* --- NAVEGAÇÃO RESPONSIVA --- */
+        header { 
+            background: #103d1f; 
+            padding: 10px 70px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            position: sticky; 
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 20px; 
+            font-size: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+        }
+        
+        nav ul li a { color: #ffffff; white-space: nowrap; }
+
+        /* Menu Hambúrguer */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1100;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+
+        /* Animação para transformar em X */
+        .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* --- HERO --- */
+        .hero { 
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), 
+                             url('img/banner.jpeg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            height: 450px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white; 
+            padding: 0 20px;
+        }
+        
+        .hero h1 { 
+            font-size: 2.2rem; 
+            font-weight: 300; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+            max-width: 800px;
+        }
+        
+        .hero h1 span { font-weight: 700; }
+
+        .main-title { 
+            text-align: center; 
+            font-size: 2rem; 
+            padding: 60px 0 30px 0; 
+            font-weight: 700; 
+            color: #103d1f;
+            position: relative;
+        }
+
+        .main-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 15px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #103d1f;
+            border-radius: 10px;
+        }
+
+        /* --- SEÇÕES --- */
+        .ramo-section { width: 100%; padding: 60px 0; }
+        .content-wrapper { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            display: flex; 
+            gap: 50px; 
+            align-items: center; 
+            padding: 0 20px;
+        }
+        .content-wrapper.reverse { flex-direction: row-reverse; }
+
+        .dark-bg { background-color: #103d1f; }
+        .dark-bg h3, .dark-bg p { color: white !important; }
+
+        .carousel-box { 
+            flex: 0 0 38%; 
+            aspect-ratio: 3 / 4; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            background: #e0e0e0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .swiper { width: 100%; height: 100%; }
+        .img-slide img, .img-slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .swiper-button-prev, .swiper-button-next {
+            color: #ffffff !important; 
+            background: rgba(0,0,0,0.2); 
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+        }
+        
+        .swiper-button-prev::after, .swiper-button-next::after { font-size: 14px !important; }
+
+        .text-block h3 { font-size: 1.6rem; margin-bottom: 15px; font-weight: 700; color: #103d1f; }
+        .text-block p { font-size: 0.95rem; margin-bottom: 12px; color: #555; text-align: justify; }
+
+        .final-quote { 
+            text-align: center; 
+            font-weight: bold; 
+            padding: 80px 20px; 
+            font-size: 1.2rem; 
+            color: #103d1f;
+            font-style: italic;
+        }
+
+        /* --- RODAPÉ --- */
+        footer { 
+            background: #103d1f; 
+            padding: 30px 10px 10px 10px; 
+            color: white;
+        }
+        
+        .footer-content { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 15px;
+        }
+        
+        .socials { display: flex; flex-direction: column; gap: 10px; }
+
+        .social-item { 
+            display: flex; 
+            align-items: center; 
+            justify-content: flex-end; 
+            font-size: 0.85rem;
+            color: white;
+        }
+
+        .social-item img { 
+            width: 20px; height: 20px; margin-right: 10px; 
+            filter: brightness(0) invert(1); 
+        }
+
+        .credits { 
+            text-align: center; 
+            font-size: 0.7rem; 
+            color: rgba(255,255,255,0.5); 
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* --- MEDIA QUERIES (MOBILE) --- */
+        @media (max-width: 992px) {
+            header { padding: 10px 20px; }
+            .menu-toggle { display: flex; }
+
+            nav ul {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                flex-direction: column;
+                background: #0a2915;
+                width: 70%;
+                height: 100vh;
+                padding: 80px 40px;
+                transition: 0.4s;
+                gap: 25px;
+                font-size: 14px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            }
+
+            nav ul.active { right: 0; }
+
+            .hero h1 { font-size: 1.6rem; }
+            .content-wrapper, .content-wrapper.reverse { flex-direction: column; text-align: center; gap: 30px; }
+            .carousel-box { width: 90%; max-width: 350px; }
+            .footer-content { flex-direction: column; gap: 20px; }
+            .social-item { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+            <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/logo.png" width="60px" alt="Logo"> 
+                </a>
+            </div>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul id="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="promessa.html">Promessa</a></li>
+                <li><a href="progressao.html">Progressão</a></li>
+                <li><a href="especialidades.html">Especialidades</a></li>
+                <li><a href="insigniaEspecial.html">Insignia Especial</a></li>
+                <li><a href="modalidade.html">Insignia da Modalidade</a></li>
+                <li><a href="cordoes.html">Cordões</a></li>
+                <li><a href="insigniaFinal.html">Insignia Final</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Minha trajetória no escotismo:<br><span>desafios, conquistas e crescimento.</span></h1>
+    </section>
+
+    <main>
+        <h2 class="main-title">Minha Trajetória Escoteira</h2>
+
+        <section class="ramo-section">
+            <div class="content-wrapper">
+                <div class="carousel-box">
+                    <div class="swiper swiper-lob">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/Lfoto2.jpeg"></div></div>
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/Lfoto1.jpeg"></div></div>
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/Lfoto3.jpeg"></div></div>
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/Lfoto4.jpeg"></div></div>
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/Lfoto5.jpeg"></div></div>
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/Lfoto6.jpeg"></div></div>
+                        </div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+                    </div>
+                </div>
+                <div class="text-block">
+                    <h3>Tudo se inicia no Ramo Lobinho</h3>
+                    <p>Comecei minha história no escotismo em <strong>2018</strong>, quando entrei como lobinha, por incentivo do <strong>Chefe Nilson</strong>. No início, tudo era uma grande brincadeira baseada no Livro da Jângal, mas logo percebi que o aprendizado ia muito além.</p>
+                    <p>Com o passar do tempo, fui me sentindo cada vez mais parte desse mundo, criando laços e aprendendo valores como a amizade e o respeito à natureza.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ramo-section dark-bg">
+            <div class="content-wrapper reverse">
+                <div class="carousel-box">
+                    <div class="swiper swiper-esc">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/Efoto3.jpeg"></div></div>
+                            <div class="swiper-slide">
+                                <div class="img-slide">
+                                    <video width="100%" height="100%" autoplay loop muted playsinline>
+                                        <source src="img/Evideo2.mp4" type="video/mp4">
+                                    </video>
+                                </div>
+                            </div>
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/Efoto1.jpeg"></div></div>
+                        </div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+                    </div>
+                </div>
+                <div class="text-block">
+                    <h3>Ramo Escoteiro</h3>
+                    <p>Em <strong>2020</strong>, fiz minha passagem para o Ramo Escoteiro. Foi um desafio diferente, pois estávamos no meio da pandemia, mas as atividades online e depois o retorno presencial me mostraram a força da autonomia escoteira.</p>
+                    <p>Ao longo desse período, foquei muito em meu desenvolvimento pessoal e consegui conquistar <strong>48 especialidades</strong>, explorando diversas áreas de conhecimento.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ramo-section">
+            <div class="content-wrapper">
+                <div class="carousel-box">
+                    <div class="swiper swiper-sen">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="img-slide">
+                                    <video width="100%" height="100%" autoplay loop muted playsinline>
+                                        <source src="img/SvideoCorda.mp4" type="video/mp4">
+                                    </video>
+                                </div>
+                            </div>
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/Sfoto.jpeg"></div></div>
+                            <div class="swiper-slide">
+                                <div class="img-slide">
+                                    <video width="100%" height="100%" autoplay loop muted playsinline>
+                                        <source src="img/SvideoPraia.mp4" type="video/mp4">
+                                    </video>
+                                </div>
+                            </div>
+                            <div class="swiper-slide"><div class="img-slide"><img src="img/SfotoC.jpeg"></div></div>
+                        </div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+                    </div>
+                </div>
+                <div class="text-block">
+                    <h3>Ramo Sênior</h3>
+                    <p>Em <strong>2024</strong>, fiz minha passagem para o Ramo Sênior, onde estou até hoje. Esta fase é marcada por desafios técnicos mais intensos e pela superação de limites físicos e mentais.</p>
+                    <p>Hoje, o escotismo representa para mim não apenas um hobby, mas um estilo de vida focado em maturidade, liderança e conexão com o próximo.</p>
+                </div>
+            </div>
+        </section>
+
+        <p class="final-quote">"O escotismo me transformou e virou parte essencial de quem eu sou hoje."</p>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo"><img src="img/logo.png" width="60px" alt="Logo"></div>
+            <div class="socials">
+                <a href="https://instagram.com/aisha.bitler" target="_blank" class="social-item">
+                    <img src="img/instagram.png" alt="Instagram">
+                    <span>@aisha.bitler</span>
+                </a>
+                <a href="https://github.com/AishaBitler" target="_blank" class="social-item">
+                    <img src="img/github.png" alt="GitHub">
+                    <span>AishaBitlerㅤ</span>
+                </a>
+            </div>
+        </div>
+        <p class="credits">Feito por <a href="https://github.com/AishaBitler">Aisha Bitler</a> — 2026</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // Menu Mobile com Animação X
+        const menuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+        
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navList.classList.toggle('active');
+        });
+
+        // Fecha o menu ao clicar nos links
+        document.querySelectorAll('#nav-list li a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navList.classList.remove('active');
+            });
+        });
+
+        // Inicialização do Swiper
+        document.addEventListener('DOMContentLoaded', function() {
+            const swiperConfig = {
+                loop: true,
+                grabCursor: true,
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+            };
+
+            new Swiper('.swiper-lob', swiperConfig);
+            new Swiper('.swiper-esc', swiperConfig);
+            new Swiper('.swiper-sen', swiperConfig);
+        });
+    </script>
+</body>
+</html>

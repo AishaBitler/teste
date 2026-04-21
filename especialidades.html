@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Especialidades - Meu Portfólio Escoteiro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #333; background: #f5f5f5; line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: opacity 0.3s ease; }
+        a:hover { opacity: 0.8; }
+
+        /* --- NAVEGAÇÃO --- */
+        header { 
+            background: #103d1f; 
+            padding: 10px 70px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
+        
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            width: 100%;
+        }
+        
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 20px; 
+            font-size: 10px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+        }
+        
+        nav ul li a { color: #ffffff; white-space: nowrap; }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1100;
+        }
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+
+        .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* --- HERO --- */
+        .hero { 
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                              url('img/especialidades/banner.jfif'); 
+            background-size: cover; 
+            background-position: center; 
+            height: 450px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            color: white; 
+            padding: 0 20px;
+        }
+        
+        .hero h1 { font-size: 1.4rem; font-weight: 300; max-width: 800px; line-height: 1.4; }
+
+        /* --- CONTEÚDO (LAYOUT 3 E 2) --- */
+        .main-title { 
+            text-align: center; 
+            font-size: 2.2rem; 
+            padding: 50px 0 30px 0; 
+            font-weight: 700; 
+            color: #103d1f;
+            position: relative;
+        }
+
+        .main-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 10px;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: #103d1f;
+            border-radius: 10px;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Centraliza as linhas */
+            gap: 40px;
+            max-width: 800px; /* Limitamos a largura para forçar a quebra no 3º item */
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .badge-item {
+            width: 180px; /* Largura fixa para manter o alinhamento */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .badge-item:hover { transform: translateY(-8px); }
+
+        .badge-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #103d1f;
+            text-align: center;
+            margin-bottom: 15px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .badge-box {
+            width: 150px; height: 150px;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            background: white;
+            margin-bottom: 20px;
+        }
+
+        .badge-img { width: 70%; height: 70%; object-fit: contain; }
+
+        .btn-ver-mais {
+            background-color: #103d1f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.3s;
+        }
+
+        .btn-ver-mais:hover { background-color: #1a5e30; }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 35px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 80vh; 
+            overflow-y: auto; 
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px; top: 15px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #bbb;
+            transition: color 0.2s;
+        }
+        .close-modal:hover { color: #333; }
+
+        .modal-title { 
+            color: #103d1f; 
+            margin-bottom: 25px; 
+            font-size: 1.5rem; 
+            border-bottom: 2px solid #f0f0f0; 
+            padding-bottom: 15px; 
+            text-align: center;
+        }
+
+        .level-group { margin-bottom: 25px; }
+        
+        .level-header {
+            padding: 6px 15px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            display: inline-block;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .level-group:nth-of-type(1) .level-header { background-color: #ffaa00; }
+        .level-group:nth-of-type(2) .level-header { background-color: #176501; }
+        .level-group:nth-of-type(3) .level-header { background-color: #bf014a; }
+
+        .specialty-list { 
+            list-style: none; 
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px 20px;
+        }
+
+        .specialty-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f9f9f9;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .specialty-list li::before { content: '•'; color: #103d1f; margin-right: 10px; font-weight: bold; }
+
+        /* --- RODAPÉ --- */
+        footer { background: #103d1f; padding: 40px 20px 20px; color: white; }
+        .footer-content { 
+            max-width: 1000px; margin: 0 auto; display: flex; 
+            justify-content: space-between; align-items: center; margin-bottom: 30px;
+        }
+        .socials { display: flex; flex-direction: column; gap: 12px; }
+        .social-item { display: flex; align-items: center; justify-content: flex-end; font-size: 0.9rem; }
+        .social-item img { width: 22px; margin-right: 12px; filter: brightness(0) invert(1); }
+        .credits { 
+            text-align: center; font-size: 0.75rem; color: rgba(255,255,255,0.4); 
+            border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 992px) {
+            header { padding: 10px 20px; }
+            .menu-toggle { display: flex; }
+
+            nav ul {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                flex-direction: column;
+                background: #0a2915;
+                width: 70%;
+                height: 100vh;
+                padding: 100px 40px;
+                transition: 0.4s ease-in-out;
+                gap: 30px;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            }
+
+            nav ul.active { right: 0; }
+            nav ul li a { font-size: 14px; }
+
+            .hero h1 { font-size: 1.1rem; }
+            .badge-container { max-width: 100%; gap: 20px; }
+            .badge-item { width: 140px; }
+            .badge-box { width: 120px; height: 120px; }
+            .specialty-list { grid-template-columns: 1fr; }
+            .footer-content { flex-direction: column; gap: 30px; text-align: center; }
+            .social-item { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html"><img src="img/logo.png" width="55px" alt="Logo"></a></div>
+            
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul id="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="promessa.html">Promessa</a></li>
+                <li><a href="progressao.html">Progressão</a></li>
+                <li><a href="especialidades.html">Especialidades</a></li>
+                <li><a href="insigniaEspecial.html">Insígnia Especial</a></li>
+                <li><a href="modalidade.html">Insígnia da Modalidade</a></li>
+                <li><a href="cordoes.html">Cordões</a></li>
+                <li><a href="insigniaFinal.html">Insígnia Final</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>As especialidades no escotismo mostram que cada escoteiro pode desenvolver seus talentos, descobrir novas habilidades e se destacar naquilo que ama.</h1>
+    </section>
+
+    <main>
+        <h1 class="main-title">Especialidades</h1>
+
+        <section class="badge-container">
+            <div class="badge-item">
+                <p class="badge-title">Habilidades Escoteiras</p>
+                <div class="badge-box"><img src="img/especialidades/habilidades.png" class="badge-img"></div>
+                <button class="btn-ver-mais" data-category="Habilidades Escoteiras">Ver mais</button>
+            </div>
+            <div class="badge-item">
+                <p class="badge-title">Desportos</p>
+                <div class="badge-box"><img src="img/especialidades/desportos.png" class="badge-img"></div>
+                <button class="btn-ver-mais" data-category="Desportos">Ver mais</button>
+            </div>
+            <div class="badge-item">
+                <p class="badge-title">Cultura</p>
+                <div class="badge-box"><img src="img/especialidades/cultura.png" class="badge-img"></div>
+                <button class="btn-ver-mais" data-category="Cultura">Ver mais</button>
+            </div>
+            <div class="badge-item">
+                <p class="badge-title">Serviços</p>
+                <div class="badge-box"><img src="img/especialidades/servicos.png" class="badge-img"></div>
+                <button class="btn-ver-mais" data-category="Serviços">Ver mais</button>
+            </div>
+            <div class="badge-item">
+                <p class="badge-title">Ciência e Tecnologia</p>
+                <div class="badge-box"><img src="img/especialidades/ciencia.png" class="badge-img"></div>
+                <button class="btn-ver-mais" data-category="Ciência e Tecnologia">Ver mais</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle" class="modal-title">Categoria</h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <img src="img/logo.png" width="60px" alt="Logo">
+            <div class="socials">
+                <a href="https://instagram.com/aisha.bitler" target="_blank" class="social-item">
+                    <img src="img/instagram.png" alt="Instagram">
+                    <span>@aisha.bitler</span>
+                </a>
+                <a href="https://github.com/AishaBitler" target="_blank" class="social-item">
+                    <img src="img/github.png" alt="GitHub">
+                    <span>AishaBitlerㅤ</span>
+                </a>
+            </div>
+        </div>
+        <p class="credits">Feito por Aisha Bitler — 2026</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        const specialtiesData = {
+            "Habilidades Escoteiras": {
+                "Nível 1": ["Acampamento"],
+                "Nível 2": ["Ferramentas de Corte", "História do Escotismo"],
+                "Nível 3": ["Lenhador"]
+            },
+            "Desportos": {
+                "Nível 1": ["Canoagem", "Desportos Inclusivos", "Le Parkour", "Road Bike", "Voleibol", "Xadrez"],
+                "Nível 2": [],
+                "Nível 3": ["Ciclismo", "Excursões"]
+            },
+            "Cultura": {
+                "Nível 1": ["Budismo", "DJ", "Poesia", "Slime"],
+                "Nível 2": ["Artesanato", "Genealogia"],
+                "Nível 3": []
+            },
+            "Serviços": {
+                "Nível 1": ["Barismo", "Confeitaria", "Educação Financeira", "Paisagismo", "Pintura", "Prevenção ao Alcoolismo", "Radioescuta","Serralharia", "Vendas" ],
+                "Nível 2": ["Babá", "Contabilidade", "Manicure", "Minhocultura", "Prevenção ao Bullying", "Prevenção ao Uso de Drogas", "Segurança", "Segurança no Trânsito" ],
+                "Nível 3": ["Bolsa de Valores", "Cuidados Bucais", "Fiscalização de Pátio de Aeródromo", "Mecânica Aérea", "Navegação Aérea", "Plantas Medicinais", "Primeiros Socorros", "Vigilância Epidemiólogica" ]
+            },
+            "Ciência e Tecnologia": {
+                "Nível 1": ["Animais Peçonhentos e Venenosos", "Paleontologia", "Planador", "Robótica", "Saneamento Ambiental"],
+                "Nível 2": ["Aquariofilia", "Astronáutica", "Compostagem", "Herpetologia", "Meteorologia", "Mineralogia", "Oceanologia"],
+                "Nível 3": [],
+            }
+        };
+
+        const modal = document.getElementById("infoModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalBody = document.getElementById("modalBody");
+        const closeBtn = document.querySelector(".close-modal");
+
+        document.querySelectorAll('.btn-ver-mais').forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+                const levels = specialtiesData[category];
+                
+                modalTitle.innerText = category;
+                modalBody.innerHTML = ""; 
+
+                if (levels) {
+                    for (const level in levels) {
+                        if (levels[level].length > 0) {
+                            let levelSection = `
+                                <div class="level-group">
+                                    <div class="level-header">${level}</div>
+                                    <ul class="specialty-list">
+                                        ${levels[level].map(item => `<li>${item}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `;
+                            modalBody.innerHTML += levelSection;
+                        }
+                    }
+                }
+                modal.style.display = "flex";
+                document.body.style.overflow = "hidden";
+            });
+        });
+
+        const closeModal = () => {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        };
+
+        closeBtn.onclick = closeModal;
+        window.onclick = (event) => { if (event.target == modal) closeModal(); };
+    </script>
+</body>
+</html>
